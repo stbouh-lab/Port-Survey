@@ -40,7 +40,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .links{display:flex;gap:6px;align-items:center;font-size:15px}
 .lnk{background:none;border:0;padding:8px 6px;color:var(--deep);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:36px}
 .links a{padding:8px 6px}
-.track{max-width:1040px;margin:12px auto 0;list-style:none;padding:0 0 14px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+.track{max-width:1040px;margin:12px auto 0;list-style:none;padding:0 0 14px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 .track li{position:relative;text-align:center}
 .track li::before{content:"";position:absolute;top:22px;left:-50%;right:50%;border-top:2px dashed color-mix(in srgb,var(--deep) 55%,transparent)}
 .track li:first-child::before{display:none}
@@ -58,7 +58,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 </style>
 <header class="top">
   <div class="bar">
-    <div class="brand">Port fuel choices study <span>· University of the Aegean</span></div>
+    <div class="brand">Port fuel choices study</div>
     <div class="links"><button type="button" class="lnk" id="tbtn" aria-expanded="false" aria-controls="termsPop">Terms used</button><a id="rlink" href="#results" hidden>Replies</a><a id="slink" href="#survey" hidden>Questionnaire</a></div>
   </div>
   <ol class="track" id="track" aria-label="Parts of the questionnaire"></ol>
@@ -103,7 +103,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <section class="step" id="s0">
   <div class="adm" id="adminNote" hidden></div>
   <h1>Which alternative marine fuels should your port prepare to supply?</h1>
-  <p class="lead">A questionnaire for port authorities, about 20–25 minutes, by <span data-c="team"></span> and Dr Helen Thanopoulou, University of the Aegean, Greece.</p>
+  <p class="lead">The questionnaire below addresses decision-making in ports in view of the emerging new fuels in shipping and is the basis for research to be published as a journal article soon by authors mainly affiliated to the University of the Aegean and the University of Thessaly. It should take less than 10 minutes to complete but will provide valuable information to researchers.</p>
+  <p>Please do not include data that identify the responder in any way apart from the level of authority within the port’s organization. We thank you greatly for your cooperation and, in due time, the link to our publication will be added on the same page for your information.</p>
+  <p id="pubLine" hidden><b>Publication:</b> <a id="pubLink" href="#"></a></p>
+  <p>Contact: <b data-c="email"></b><span id="dlLine"> · Please reply by <span data-c="deadline"></span></span></p>
   <style>
   .plan{list-style:none;padding:0;margin:22px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
   .plan li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
@@ -122,29 +125,16 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <li><b class="L">C</b><span>Importance of five decision criteria<small>10 comparisons</small></span></li>
     <li><b class="L">D</b><span>LNG, methanol and ammonia compared<small>15 comparisons</small></span></li>
     <li><b class="L">E</b><span>Commit now or wait<small>5 comparisons</small></span></li>
-    <li><b class="L">F</b><span>About you<small>6 questions</small></span></li>
   </ol>
-  <h2>Information for participants</h2>
-  <p>Dear colleague,</p>
-  <p>We invite you to take part in a study of how port authorities decide which alternative marine fuels to prepare to supply. The study is run by <span data-c="team"></span> and Dr Helen Thanopoulou, University of the Aegean, Greece, and its results will be submitted to the journal <i>Sustainability</i>.</p>
-  <p>We are writing to you because you take part in planning, infrastructure or energy-transition decisions at your port. The questionnaire takes about 20–25 minutes and needs no preparation. We ask for your professional judgement, not your organisation’s official position.</p>
-  <dl class="facts">
-    <dt>Confidentiality</dt><dd>Answers are analysed in aggregate. No person or port is named in any publication without written permission.</dd>
-    <dt>Data protection</dt><dd>Data are processed under the EU General Data Protection Regulation (Regulation (EU) 2016/679), stored on <span data-c="storage"></span> and deleted <span data-c="retention"></span> after publication.</dd>
-    <dt>Voluntary</dt><dd>You may skip any question and may withdraw at any time before you submit.</dd>
-    <dt>Ethics approval</dt><dd><span data-c="ethics"></span></dd>
-    <dt>Contact</dt><dd><span data-c="contact"></span></dd>
-    <dt>Please reply by</dt><dd><span data-c="deadline"></span></dd>
-  </dl>
   <div class="box">
+    <p><b>Voluntary and anonymous.</b> You may skip any question. Answers are analysed only in aggregate.</p>
     <p><b>How your answers are kept.</b> Your answers are saved in this browser as you go, so you can close the page and come back later on the same device. Nothing reaches the researchers until you send it on the last page.</p>
-    <p>The research team can see when a reply arrives. With few participants, that time could hint at who sent it; this is one more reason answers are only ever reported in aggregate.</p>
+    <p>The research team can see when a reply arrives. With few participants, that time could hint at who sent it, which is one more reason answers are only reported in aggregate.</p>
   </div>
   <fieldset class="consent" id="q-consent">
     <legend>Consent</legend>
     <label class="opt"><input type="checkbox" name="consent_take" id="c1"><span>I have read the information above and agree to take part.</span></label>
-    <label class="opt"><input type="checkbox" name="consent_list" id="c2"><span>I agree that my port may appear in a list of participating ports (optional).</span></label>
-    <p class="err" id="cerr" hidden>Please tick the first box to take part.</p>
+    <p class="err" id="cerr" hidden>Please tick the box to take part.</p>
   </fieldset>
   <h2 style="margin-top:34px">Terms used in this questionnaire</h2>
   <div class="scroll"><table class="terms stack" id="termsTbl"></table></div>
@@ -221,7 +211,6 @@ details.legend{margin-top:12px}details.legend summary{cursor:pointer;color:var(-
 @media(max-width:600px){.defs{grid-template-columns:1fr}.prow{grid-template-columns:1fr;gap:4px}}
 </style>
 <section class="step" id="s5" hidden></section>
-<section class="step" id="s6" hidden></section>
 
 <style>
 .rev{list-style:none;padding:0;margin:18px 0}
@@ -233,7 +222,7 @@ details.legend{margin-top:12px}details.legend summary{cursor:pointer;color:var(-
 .sendcard textarea{font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;min-height:120px;overflow-wrap:anywhere}
 .big{font-size:18px;padding:12px 26px}
 </style>
-<section class="step" id="s7" hidden><div id="review"></div></section>
+<section class="step" id="s6" hidden><div id="review"></div></section>
 <noscript><p class="warnbox">This questionnaire needs JavaScript. Please enable it, or ask the research team for the paper version.</p></noscript>
 </main>
 
@@ -319,7 +308,8 @@ const CONFIG=Object.assign({
   contact:'[name, email, telephone]',
   email:'',            /* address that receives emailed replies */
   deadline:'[date]',
-  endpoint:''          /* website version: Google Apps Script web-app URL that receives replies */
+  endpoint:'',         /* website version: Google Apps Script web-app URL that receives replies */
+  publication:''       /* link to the published article, once available */
 },window.SURVEY_CONFIG||{});
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -338,24 +328,23 @@ const BCH=[[1,'LNG or methanol','Which of the two fuels most ordered for new con
 const BLAB=['Not relevant to our port','Unlikely to arise','May arise','Likely to arise','A decision we face now'];
 const TERMS=[['Prepare to supply','Put in place what ships need to bunker a fuel at your port: storage, bunker vessels or trucks, safety zones, permits and procedures. It counts whether the port authority builds it or a concessionaire or supplier does.'],['LNG','Liquefied methane of any origin: fossil LNG, liquefied bio-methane (bio-LNG) and synthetic e-methane'],['Methanol','Methanol of any origin: from natural gas, from biomass (bio-methanol) or from captured carbon and hydrogen (e-methanol)'],['Ammonia','Ammonia of any origin: grey, blue or green'],['Drop-in biofuels','Biodiesel (FAME), HVO and their blends with conventional fuel, supplied through existing tanks and bunkering arrangements'],['Time horizon','The next ten years, to about 2035'],['Regulatory baseline','Assume the EU rules now in force (FuelEU Maritime, the EU ETS for shipping and AFIR) apply as legislated. A global IMO measure, the Net-Zero Framework, has been negotiated, but its adoption has been postponed to 2027 at the earliest; treat its timing as uncertain.']];
 const OPT={
+  A2:[['high','High-level executive'],['upper','Above middle-level executive']],
   A3:[['landlord','Landlord port'],['tool','Tool port'],['public','Public service port'],['private','Fully private port'],['other','Other']],
   A4:[['core','Core network'],['comp','Comprehensive network'],['none','Not part of TEN-T'],['noneu','Port outside the EU']],
   A5:[['lt1k','Fewer than 1,000'],['1k','1,000–4,999'],['5k','5,000–19,999'],['20k','20,000 or more']],
   A6:[['ctxhub','Containers, transhipment hub'],['ctxgw','Containers, gateway or feeder'],['roro','Car carriers and ro-ro'],['cruise','Cruise'],['ropax','Ro-pax and ferries'],['dry','Dry bulk'],['liquid','Liquid bulk and tankers'],['gas','Gas carriers (LNG, LPG, ammonia)'],['offshore','Offshore and service vessels'],['other','Other']],
   A7:[['lng','LNG import or storage terminal'],['nh3','Ammonia or fertiliser terminal'],['meoh','Methanol or chemical storage'],['oil','Refinery or oil products storage'],['renew','Renewable power generation'],['none','None']],
   A9:[['oper','In operation'],['constr','Under construction'],['planned','Planned'],['notpl','Not planned']],
-  A10:[['pa','The port authority'],['term','Terminal operators or concessionaires'],['supp','Fuel suppliers'],['ppp','A public–private partnership'],['undec','Not yet decided']],
-  F1:[['ceo','Chief executive or board member'],['dir','Director or head of department'],['tech','Planning, engineering or technical manager'],['env','Environment, energy or sustainability manager'],['safety','Safety or harbour master’s office'],['other','Other']],
-  F2:[['lt5','Fewer than 5'],['5','5–9'],['10','10–19'],['20','20 or more']],
-  F5:[['yes','Yes'],['no','No']],F6:[['yes','Yes'],['no','No']]
+  A10:[['pa','The port authority'],['term','Terminal operators or concessionaires'],['supp','Fuel suppliers'],['ppp','A public–private partnership'],['undec','Not yet decided']]
 };
 OPT.A6L=OPT.A6;
 const PRLF=[['LNG','LNG'],['MEOH','Methanol'],['NH3','Ammonia'],['BIO','Drop-in biofuels'],['H2','Hydrogen']];
 const PRL=[['Research','Fuel relevance assessed'],['Research','Interest of port stakeholders determined'],['Research','Sufficient information gathered'],['Development','Policy for bunkering of the fuel decided, roadmap developed'],['Development','Framework for bunkering and associated activities designed'],['Development','Framework for bunkering demonstrated in a protected environment'],['Deployment','Bunkering established on a project basis in an operating environment'],['Deployment','System for bunkering complete and qualified'],['Deployment','Bunkering integrated in regular port operations']];
-const STEPS=[['i','Start'],['A','Your port'],['B','Fuel choices'],['C','Criteria'],['D','Fuels compared'],['E','Timing'],['F','About you'],['✓','Review and send']];
-const REQ={1:['A1','A3','A4','A5','A6','A7','A8','A9','A10'],2:['B1','B2','B3','B4','B5','B6','B7'],3:CK,4:DK.flat(),5:['E0',...EK],6:['F1','F2','F3','F4','F5','F6']};
+const STEPS=[['i','Start'],['A','Your port'],['B','Fuel choices'],['C','Criteria'],['D','Fuels compared'],['E','Timing'],['✓','Review and send']];
+const LAST=STEPS.length-1;
+const REQ={1:['A1','A2','A3','A4','A5','A6','A7','A8','A9','A10'],2:['B1','B2','B3','B4','B5','B6','B7'],3:CK,4:DK.flat(),5:['E0',...EK]};
 const ALLREQ=Object.values(REQ).flat();
-const PART={A:1,B:2,C:3,D:4,E:5,F:6};
+const PART={A:1,B:2,C:3,D:4,E:5};
 const SC=[9,7,5,3,1,-3,-5,-7,-9],SCALE=new Set(SC);
 const WORD={3:'moderately',5:'strongly',7:'very strongly',9:'extremely'};
 const RI={3:.58,4:.90,5:1.12};
@@ -364,7 +353,7 @@ const PAIR={};
 CP.forEach(([i,j],t)=>PAIR[CK[t]]=[CRIT[i][1],CRIT[j][1],'imp']);
 DK.forEach((ks,ci)=>ks.forEach((k,j)=>PAIR[k]=[FUEL[FP[j][0]][1],FUEL[FP[j][1]][1],'fuel',CRIT[ci][1]]));
 EK.forEach((k,ci)=>PAIR[k]=['Wait','Commit now','e',CRIT[ci][1]]);
-const ITEMS=[['A1','Country'],['A2','Port name'],['A3','Governance'],['A3o','Governance, other'],['A4','TEN-T'],['A5','Ship calls per year'],['A6','Traffic segments'],['A6o','Segment, other'],['A6L','Largest segment'],['A7','Energy facilities'],...PRLF.map(([f,n])=>['A8_'+f,'PRL-MF '+n]),['A9','Onshore power supply'],['A10','Main investor'],...BCH.map(b=>['B'+b[0],b[1]]),['B8','Other fuel choice'],...CP.map(([i,j],t)=>[CK[t],CRIT[i][0]+' vs '+CRIT[j][0]]),...DK.flatMap((ks,ci)=>ks.map((k,j)=>[k,CRIT[ci][0]+': '+FUEL[FP[j][0]][1]+' vs '+FUEL[FP[j][1]][1]])),['E0','Fuel prepared first'],['E0src','E0 decided by'],['Efuel','Fuel in view when E1–E5 answered'],...EK.map((k,ci)=>[k,CRIT[ci][0]+': wait vs commit']),['F1','Position'],['F1o','Position, other'],['F2','Years in port sector'],['F3','Involvement (1–5)'],['F4','Confidence in D and E (1–5)'],['F5','Follow-up interview'],['F5e','Interview contact'],['F6','Results summary'],['F6e','Summary contact'],['CMT','Comments']];
+const ITEMS=[['A1','Country'],['A2','Level of authority'],['A3','Governance'],['A3o','Governance, other'],['A4','TEN-T'],['A5','Ship calls per year'],['A6','Traffic segments'],['A6o','Segment, other'],['A6L','Largest segment'],['A7','Energy facilities'],...PRLF.map(([f,n])=>['A8_'+f,'PRL-MF '+n]),['A9','Onshore power supply'],['A10','Main investor'],...BCH.map(b=>['B'+b[0],b[1]]),['B8','Other fuel choice'],...CP.map(([i,j],t)=>[CK[t],CRIT[i][0]+' vs '+CRIT[j][0]]),...DK.flatMap((ks,ci)=>ks.map((k,j)=>[k,CRIT[ci][0]+': '+FUEL[FP[j][0]][1]+' vs '+FUEL[FP[j][1]][1]])),['E0','Fuel prepared first'],['E0src','E0 decided by'],['Efuel','Fuel in view when E1–E5 answered'],...EK.map((k,ci)=>[k,CRIT[ci][0]+': wait vs commit'])];
 
 /* ---------- AHP ---------- */
 const toA=v=>v>0?v:1/(-v);
@@ -409,7 +398,7 @@ const termsRows=()=>`<thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody
 
 function renderA(){return `<h2>Part A. About your port</h2><p class="lead">Please answer for the port you are responsible for. If your authority manages several ports, answer for the largest.</p>
 ${qText('A1','Country of the port')}
-${qText('A2','Name of the port','Optional; used only to avoid duplicate answers.')}
+${qOpts('A2','Your level of authority within the port’s organization')}
 ${qOpts('A3','Which governance model best describes your port?','radio','',other('A3o'))}
 ${qOpts('A4','Is the port part of the EU TEN-T network?')}
 ${qOpts('A5','Approximate number of ship calls per year')}
@@ -447,21 +436,15 @@ function renderE(){return `<h2>Part E. Commit now or wait</h2><p class="lead">Th
 ${legend('better')}
 ${EK.map((k,ci)=>scale(k,'Wait with drop-in biofuels','Commit now to <span class="e0n"></span>',CRIT[ci][1])).join('')}`}
 
-function renderF(){return `<h2>Part F. About you</h2>
-${qOpts('F1','Your position','radio','',other('F1o'))}
-${qOpts('F2','Years of experience in the port sector')}
-${qRate('F3','How involved are you in decisions on fuel or energy infrastructure at your port?','Not involved','I lead these decisions')}
-${qRate('F4','How confident are you in your answers to Parts D and E?','Not confident','Very confident')}
-${qOpts('F5','May we contact you for a short follow-up interview?','radio','',`<div class="other" id="f-F5e" hidden><input type="text" name="F5e" aria-label="Email or telephone for the interview" placeholder="Email or telephone" value="${esc(S.a.F5e||'')}" autocomplete="email"></div>`)}
-${qOpts('F6','Would you like to receive a summary of the results?','radio','',`<div class="other" id="f-F6e" hidden><input type="text" name="F6e" aria-label="Email for the summary" placeholder="Email" value="${esc(S.a.F6e||'')}" autocomplete="email"></div>`)}
-<div class="q" id="q-CMT"><label class="ql" for="i-CMT">Any other comments</label><textarea id="i-CMT" name="CMT">${esc(S.a.CMT||'')}</textarea></div>`}
 
 function renderAll(){
   $('#track').innerHTML=STEPS.map(([b,l],i)=>`<li><button type="button" data-step="${i}" aria-label="${l}"><span class="buoy">${b}</span><small>${l}</small></button></li>`).join('');
   $('#termsTbl').innerHTML=termsRows();$('#termsTbl2').innerHTML=termsRows();
-  $('#s1').innerHTML=renderA();$('#s2').innerHTML=renderB();$('#s3').innerHTML=renderC();$('#s4').innerHTML=renderD();$('#s5').innerHTML=renderE();$('#s6').innerHTML=renderF();
-  $('#c1').checked=!!S.consent.take;$('#c2').checked=!!S.consent.list;
-  $$('[data-c]').forEach(el=>{const v=CONFIG[el.dataset.c]||'';el.textContent=v;el.classList.toggle('ph',v.startsWith('['))});
+  $('#s1').innerHTML=renderA();$('#s2').innerHTML=renderB();$('#s3').innerHTML=renderC();$('#s4').innerHTML=renderD();$('#s5').innerHTML=renderE();
+  $('#c1').checked=!!S.consent.take;
+  $$('[data-c]').forEach(el=>{const k=el.dataset.c;const v=CONFIG[k]||(k==='email'?'[contact email]':'');el.textContent=v;el.classList.toggle('ph',v.startsWith('['))});
+  $('#dlLine').hidden=!CONFIG.deadline;
+  const pub=String(CONFIG.publication||'');if(/^https:\/\/\S+$/.test(pub)){$('#pubLink').href=pub;$('#pubLink').textContent=pub;$('#pubLine').hidden=false}
   e0sig='';[...CK,...DK.flat(),...EK].forEach(reading);refresh();
 }
 function reading(k){const el=$('#rd-'+k);if(!el)return;const v=S.a[k];const [L,R,kind]=PAIR[k];let t='';
@@ -497,10 +480,10 @@ function renderA6L(){const t=S.a.A6||[],el=$('#a6l');if(!el)return;
   if(t.length<2){if(t.length===1)S.a.A6L=t[0];else delete S.a.A6L;el.innerHTML='';return}
   if(!t.includes(S.a.A6L))delete S.a.A6L;
   el.innerHTML=`<p class="ql" style="margin-top:6px">Which of these is the largest?</p><div class="opts">${OPT.A6.filter(([v])=>t.includes(v)).map(([v,l])=>opt('radio','A6L',v,l)).join('')}</div>`}
-function stepDone(i){if(i===0)return!!S.consent.take;if(i===7)return!!S.submitted;return REQ[i].every(k=>has(k))}
+function stepDone(i){if(i===0)return!!S.consent.take;if(i===LAST)return!!S.submitted;return REQ[i].every(k=>has(k))}
 function track(){$$('#track li').forEach((li,i)=>{li.classList.toggle('done',stepDone(i));li.classList.toggle('cur',i===S.step);li.classList.toggle('seg',i>0&&stepDone(i-1));const b=li.querySelector('button');if(i===S.step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})}
 function refresh(k){
-  $('#f-A3o').hidden=S.a.A3!=='other';$('#f-A6o').hidden=!(S.a.A6||[]).includes('other');$('#f-F1o').hidden=S.a.F1!=='other';$('#f-F5e').hidden=S.a.F5!=='yes';$('#f-F6e').hidden=S.a.F6!=='yes';
+  $('#f-A3o').hidden=S.a.A3!=='other';$('#f-A6o').hidden=!(S.a.A6||[]).includes('other');
   if(!k||k==='A6')renderA6L();
   if(!k||/^[CDE]\d|^E0$/.test(k))liveAHP();
   if(k&&PAIR[k])reading(k);
@@ -510,14 +493,14 @@ function refresh(k){
 /* ---------- Navigation ---------- */
 function show(){
   $$('#survey .step').forEach((s,i)=>s.hidden=i!==S.step);
-  $('#back').disabled=S.step===0;$('#next').hidden=S.step===7;
-  $('#next').textContent=S.step===6?'Review':'Next';
-  $('#pos').textContent=S.step===0?'Start':S.step===7?'Review and send':`Part ${STEPS[S.step][0]} · ${STEPS[S.step][1]}`;
+  $('#back').disabled=S.step===0;$('#next').hidden=S.step===LAST;
+  $('#next').textContent=S.step===LAST-1?'Review':'Next';
+  $('#pos').textContent=S.step===0?'Start':S.step===LAST?'Review and send':`Part ${STEPS[S.step][0]} · ${STEPS[S.step][1]}`;
   ['#gate3','#gate4'].forEach(g=>{const el=$(g);if(el)el.hidden=true});
-  if(S.step===7)renderReview();
+  if(S.step===LAST)renderReview();
   track();save();
 }
-function go(n,jump){if(n<0||n>7)return;
+function go(n,jump){if(n<0||n>LAST)return;
   if(S.step===0&&n>0&&!S.consent.take){$('#cerr').hidden=false;$('#q-consent').scrollIntoView({block:'center'});return}
   if(n!==S.step){leave();S.step=n;gateFor=null;show()}
   if(jump){requestAnimationFrame(()=>{const el=document.getElementById('q-'+jump);if(el){el.scrollIntoView({block:'center'});const f=el.querySelector('input,select,textarea');if(f)f.focus({preventScroll:true})}})}
@@ -532,27 +515,26 @@ function next(){
 let DB=null,USER=null,DL=null,UID=null,isAdmin=false,canWrite=null,online=false,viaWeb=false,capsPending=true,prevAt=null,onlineFailed=false;
 function normA(a){a=a&&typeof a==='object'?a:{};const o={};
   const str=(k,n)=>{if(typeof a[k]==='string'&&a[k].trim())o[k]=a[k].trim().slice(0,n)};
-  ['A1','A2','A3o','A6o','F1o','F5e','F6e'].forEach(k=>str(k,300));str('B8',2000);str('CMT',4000);
+  ['A1','A3o','A6o'].forEach(k=>str(k,300));str('B8',2000);
   Object.keys(OPT).forEach(k=>{const ok=OPT[k].map(x=>x[0]);if(k==='A6'||k==='A7'){if(Array.isArray(a[k])){const v=[...new Set(a[k].filter(x=>ok.includes(x)))];if(v.length)o[k]=v}}else if(ok.includes(a[k]))o[k]=a[k]});
   PRLF.forEach(([f])=>{const v=a['A8_'+f];if(v==='na'||(Number.isInteger(v)&&v>=1&&v<=9))o['A8_'+f]=v});
   for(let i=1;i<=7;i++){const v=a['B'+i];if(v==='dk'||(Number.isInteger(v)&&v>=1&&v<=5))o['B'+i]=v}
   [...CK,...DK.flat(),...EK].forEach(k=>{if(SCALE.has(a[k]))o[k]=a[k]});
-  ['F3','F4'].forEach(k=>{const v=a[k];if(Number.isInteger(v)&&v>=1&&v<=5)o[k]=v});
   ['E0','Efuel'].forEach(k=>{if(FUEL.some(f=>f[0]===a[k]))o[k]=a[k]});
   if(['computed','tie','chosen'].includes(a.E0src))o.E0src=a.E0src;
   return o}
 function normDoc(d,id){d=d&&typeof d==='object'?d:{};const iso=v=>typeof v==='string'&&!isNaN(Date.parse(v))?v:null;const int=v=>Math.min(99,Math.max(0,parseInt(v,10)||0));
   const bo=Array.isArray(d.bOrder)&&d.bOrder.length===7&&[1,2,3,4,5,6,7].every(x=>d.bOrder.includes(x))?d.bOrder.slice():null;
-  const tm={};if(d.times&&typeof d.times==='object')Object.keys(d.times).forEach(k=>{const v=d.times[k];if(/^[0-7]$/.test(k)&&Number.isFinite(v)&&v>=0)tm[k]=Math.round(v)});
+  const tm={};if(d.times&&typeof d.times==='object')Object.keys(d.times).forEach(k=>{const v=d.times[k];if(/^[0-9]$/.test(k)&&Number.isFinite(v)&&v>=0)tm[k]=Math.round(v)});
   return{id,v:1,rid:String(d.rid||'').replace(/[^A-Za-z0-9-]/g,'').slice(0,40),source:['email','web'].includes(d.source)?d.source:'online',test:d.test===true,startedAt:iso(d.startedAt),submittedAt:iso(d.submittedAt),importedAt:iso(d.importedAt),consent:{take:d.consent?.take===true,list:d.consent?.list===true},a:normA(d.a),bOrder:bo,times:tm,rev:{C:int(d.rev?.C),D:int(d.rev?.D)}}}
 function payload(src){leave();const r=calc(S.a);
-  return{v:1,rid:S.rid,source:src,test:false,lang:'en',startedAt:S.startedAt,submittedAt:new Date().toISOString(),consent:{take:!!S.consent.take,list:!!S.consent.list},a:normA(S.a),bOrder:S.bOrder,times:S.times,rev:S.rev,
+  return{v:1,rid:S.rid,source:src,test:false,lang:'en',startedAt:S.startedAt,submittedAt:new Date().toISOString(),consent:{take:!!S.consent.take,list:false},a:normA(S.a),bOrder:S.bOrder,times:S.times,rev:S.rev,
     calc:{W:r.W||null,crC:r.crC??null,crD:CRIT.map((_,i)=>r.crD[i]??null),G:r.G||null,commit:r.commit??null}}}
 function encode(obj){const b=new TextEncoder().encode(JSON.stringify(obj));let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return 'PORTFUEL-1:'+btoa(s).replace(/(.{76})/g,'$1\n')+':END'}
 function decodeAll(text){const out=[];const re=/PORTFUEL-1:([A-Za-z0-9+\/=\s>]+?):END/g;let m;while((m=re.exec(text))){try{const bin=atob(m[1].replace(/[\s>]/g,''));out.push(JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))))}catch(e){out.push(null)}}return out}
 
 function renderReview(){const r=calc(S.a);
-  const parts=[1,2,3,4,5,6].map(i=>{const ks=REQ[i],miss=ks.filter(k=>!has(k));return `<li><b>Part ${STEPS[i][0]} · ${STEPS[i][1]}</b><span class="${miss.length?'':'ok'}">${ks.length-miss.length} of ${ks.length} answered</span>${miss.length?`<div class="miss">Not answered: ${miss.map(k=>`<button type="button" class="lnk" data-jump="${k}">${k}</button>`).join(' ')}</div>`:''}</li>`}).join('');
+  const parts=[1,2,3,4,5].map(i=>{const ks=REQ[i],miss=ks.filter(k=>!has(k));return `<li><b>Part ${STEPS[i][0]} · ${STEPS[i][1]}</b><span class="${miss.length?'':'ok'}">${ks.length-miss.length} of ${ks.length} answered</span>${miss.length?`<div class="miss">Not answered: ${miss.map(k=>`<button type="button" class="lnk" data-jump="${k}">${k}</button>`).join(' ')}</div>`:''}</li>`}).join('');
   const cons=[r.W?`<li>Criteria (Part C): ${r.crC<=LIM_C?'consistent':`<span class="err">ratio ${r.crC.toFixed(2)}, above 0.10</span> · <button type="button" class="lnk" data-jump="${r.hintC}">review</button>`}</li>`:''].concat(CRIT.map((c,ci)=>r.L[ci]?`<li>${c[1]} (Part D): ${r.crD[ci]<=LIM_D?'consistent':`<span class="err">ratio ${r.crD[ci].toFixed(2)}, above 0.05</span> · <button type="button" class="lnk" data-jump="${r.hintD[ci]}">review</button>`}</li>`:'')).join('');
   $('#review').innerHTML=`<div class="adm" id="adminNote2"${isAdmin?'':' hidden'}>You can edit this page, so a reply sent from here is stored as a test and left out of the results by default.</div><h2>Review and send</h2><p class="lead">You can still go back and change any answer. Questions you prefer not to answer can stay blank.</p><ul class="rev">${parts}</ul>${cons?`<div class="box"><p style="margin-top:0"><b>Consistency of your comparisons</b></p><ul style="margin:0;padding-left:1.2em">${cons}</ul></div>`:''}<div id="sendbox"></div>`;
   renderSend()}
@@ -561,7 +543,7 @@ function renderSend(){const el=$('#sendbox');if(!el)return;const ref=refOf(S.rid
   if(S.submitted&&S.submitted.how==='online'){el.innerHTML=`<div class="sendcard"><h3>Thank you</h3><p>Your answers were received on ${esc(fmtDate(S.submitted.at))}. Reference <b>${ref}</b>.</p><p>Your answers will help ports and policymakers plan the supply of new marine fuels. You can close this page. If you change an answer, send again and the new version replaces the earlier one.</p><button type="button" class="btn" data-act="send">Send again with my changes</button><p id="sendmsg" class="hint" aria-live="polite"></p></div>`;return}
   if(capsPending){el.innerHTML=`<div class="sendcard"><p class="hint">Checking how this page can send your answers…</p></div>`;return}
   if((online||viaWeb)&&!onlineFailed){el.innerHTML=`<div class="sendcard"><h3>Send your answers</h3><p>Your reply goes straight to the research team${isAdmin?', marked as a test':''}.${prevAt?` You sent answers on ${esc(fmtDate(prevAt))}; sending again replaces them.`:''}</p><button type="button" class="btn pri big" data-act="send">Send my answers</button><p id="sendmsg" class="hint" aria-live="polite"></p><p class="hint">Thank you for your time. Your answers will help ports and policymakers plan the supply of new marine fuels.</p></div>`;return}
-  const to=CONFIG.email?`<b>${esc(CONFIG.email)}</b>`:`<span class="${CONFIG.contact.startsWith('[')?'ph':''}">${esc(CONFIG.contact)}</span>`;
+  const to=CONFIG.email?`<b>${esc(CONFIG.email)}</b>`:`<span class="ph">[contact email]</span>`;
   const mail=/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(CONFIG.email)?`<a class="btn" href="mailto:${CONFIG.email}?subject=${encodeURIComponent('Port fuel survey reply '+ref)}">Open an email</a>`:'';
   el.innerHTML=`<div class="sendcard"><h3>Send your answers by email</h3><p>From here the page cannot deliver your reply by itself, so please email it to the research team: ${to}. Attach the file, or paste the code below into the message, with the subject “Port fuel survey reply ${ref}”.</p>
   <div class="btns">${DL?'<button type="button" class="btn pri" data-act="dl">Download my answers</button>':''}<button type="button" class="btn${DL?'':' pri'}" data-act="copy">Copy the code</button>${mail}</div><p id="sendmsg" class="hint" aria-live="polite"></p>
@@ -614,17 +596,17 @@ function renderResults(){if(location.hash!=='#results')return;const g=$('#rgate'
     return `<tr class="${inView(x)?'':'dim'}"><td data-l="Reference" class="nw"><b>${esc(refOf(x.rid||x.id).slice(0,9))}</b></td><td data-l="Received">${esc(fmtDate(x.submittedAt||x.importedAt))}</td><td data-l="Country">${esc(x.a.A1||'')}</td><td data-l="Governance">${esc(lab('A3',x.a.A3)||'')}</td><td data-l="Ship calls">${esc(lab('A5',x.a.A5)||'')}</td><td class="n" data-l="CR C">${x.c.W?`<span class="${x.c.crC>LIM_C?'err':''}">${x.c.crC.toFixed(2)}</span>`:'—'}</td><td class="n" data-l="Max CR D">${mx!=null?`<span class="${mx>LIM_D?'err':''}">${mx.toFixed(2)}</span>`:'—'}</td><td data-l="First fuel">${esc(fname(x.a.E0))}${x.a.E0&&x.a.E0src!=='computed'?' <span class="tag">chosen</span>':''}</td><td class="n" data-l="Commit">${x.c.commit!=null?pct(x.c.commit):'—'}</td><td class="n" data-l="Answered">${done(x)}%</td><td data-l="Source">${SRC[x.source]||'Online'}${x.test?'<span class="tag">test</span>':''}</td><td data-l=""><button type="button" class="lnk" data-view="${esc(x.id)}">View</button> <button type="button" class="lnk" data-del="${esc(x.id)}">${delArm===x.id?'Confirm delete':'Delete'}</button></td></tr>`}).join('')}</tbody>`:'';
   renderDetail()}
 function renderDetail(){const el=$('#detail');const x=ROWS.find(r=>r.id===selId);if(!x){el.innerHTML='';return}
-  const sec=p=>ITEMS.filter(([k])=>(k==='CMT'?'F':k[0])===p&&fmt(k,x.a[k])!=='').map(([k,l])=>`<dt>${esc(k)} · ${esc(l)}</dt><dd>${esc(fmt(k,x.a[k]))}</dd>`).join('');
-  const c=x.c;const comp=[c.W?`<dt>Criteria weights</dt><dd>${CRIT.map((k,i)=>k[0]+' '+pct(c.W[i])).join(' · ')} (CR ${c.crC.toFixed(2)})</dd>`:'',c.G?`<dt>Fuel priorities</dt><dd>${FUEL.map((f,i)=>f[1]+' '+pct(c.G[i])).join(' · ')}</dd>`:'',c.commit!=null?`<dt>Commit now</dt><dd>${pct(c.commit)}</dd>`:'',`<dt>Part B order shown</dt><dd>${esc((x.bOrder||[]).map(i=>'B'+i).join(', '))}</dd>`,`<dt>Minutes</dt><dd>${esc(mins(x))}</dd>`,`<dt>Review prompts</dt><dd>Part C ${x.rev.C} · Part D ${x.rev.D}</dd>`,`<dt>Port may be listed</dt><dd>${x.consent.list?'Yes':'No'}</dd>`].join('');
-  el.innerHTML=`<div class="detail"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><h3>Reply ${esc(refOf(x.rid||x.id))}</h3><button type="button" class="lnk" data-view="">Close</button></div><dl>${comp}</dl>${['A','B','C','D','E','F'].map(p=>{const s=sec(p);return s?`<h3 style="font-size:18px">Part ${p}</h3><dl>${s}</dl>`:''}).join('')}</div>`}
+  const sec=p=>ITEMS.filter(([k])=>k[0]===p&&fmt(k,x.a[k])!=='').map(([k,l])=>`<dt>${esc(k)} · ${esc(l)}</dt><dd>${esc(fmt(k,x.a[k]))}</dd>`).join('');
+  const c=x.c;const comp=[c.W?`<dt>Criteria weights</dt><dd>${CRIT.map((k,i)=>k[0]+' '+pct(c.W[i])).join(' · ')} (CR ${c.crC.toFixed(2)})</dd>`:'',c.G?`<dt>Fuel priorities</dt><dd>${FUEL.map((f,i)=>f[1]+' '+pct(c.G[i])).join(' · ')}</dd>`:'',c.commit!=null?`<dt>Commit now</dt><dd>${pct(c.commit)}</dd>`:'',`<dt>Part B order shown</dt><dd>${esc((x.bOrder||[]).map(i=>'B'+i).join(', '))}</dd>`,`<dt>Minutes</dt><dd>${esc(mins(x))}</dd>`,`<dt>Review prompts</dt><dd>Part C ${x.rev.C} · Part D ${x.rev.D}</dd>`].join('');
+  el.innerHTML=`<div class="detail"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><h3>Reply ${esc(refOf(x.rid||x.id))}</h3><button type="button" class="lnk" data-view="">Close</button></div><dl>${comp}</dl>${['A','B','C','D','E'].map(p=>{const s=sec(p);return s?`<h3 style="font-size:18px">Part ${p}</h3><dl>${s}</dl>`:''}).join('')}</div>`}
 function cell(v){if(v===null||v===undefined)return '';if(typeof v==='number')return String(v);let s=String(v);if(/^[=+\-@\t\r]/.test(s)&&!/^-?\d+(\.\d+)?$/.test(s))s="'"+s;return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
-const COLS=[['reference',x=>refOf(x.rid||x.id)],['doc_id',x=>x.id],['source',x=>x.source],['test',x=>x.test?1:0],['started',x=>x.startedAt||''],['submitted',x=>x.submittedAt||''],['imported',x=>x.importedAt||''],['minutes',mins],['answered_pct',done],['port_may_be_listed',x=>x.consent.list?1:0],
+const COLS=[['reference',x=>refOf(x.rid||x.id)],['doc_id',x=>x.id],['source',x=>x.source],['test',x=>x.test?1:0],['started',x=>x.startedAt||''],['submitted',x=>x.submittedAt||''],['imported',x=>x.importedAt||''],['minutes',mins],['answered_pct',done],
   ...ITEMS.map(([k])=>[k,x=>fmt(k,x.a[k])]),['B_order_shown',x=>(x.bOrder||[]).map(i=>'B'+i).join(' ')],['review_prompts_C',x=>x.rev.C],['review_prompts_D',x=>x.rev.D],
   ...CRIT.map((c,i)=>['w_'+c[0],x=>num(x.c.W?.[i])]),['CR_C',x=>num(x.c.crC)],
   ...CRIT.flatMap((c,ci)=>FUEL.map((f,fi)=>['L_'+c[0]+'_'+f[0],x=>num(x.c.L[ci]?.[fi])])),...CRIT.map((c,ci)=>['CR_D_'+c[0],x=>num(x.c.crD[ci])]),
   ...FUEL.map((f,i)=>['G_'+f[0],x=>num(x.c.G?.[i])]),['top_fuel_computed',x=>x.c.top?x.c.top.map(i=>FUEL[i][1]).join(' = '):''],
   ...CRIT.map((c,ci)=>['commit_'+c[0],x=>num(x.c.Ec?.[ci])]),['commit_priority',x=>num(x.c.commit)],
-  ...STEPS.map((s,i)=>['sec_'+(i===0?'start':i===7?'review':s[0]),x=>x.times[i]??''])];
+  ...STEPS.map((s,i)=>['sec_'+(i===0?'start':i===LAST?'review':s[0]),x=>x.times[i]??''])];
 function toCSV(){const rows=dedupe(ROWS);return '﻿'+[COLS.map(c=>c[0]),...rows.map(x=>COLS.map(c=>c[1](x)))].map(r=>r.map(cell).join(',')).join('\r\n')}
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 async function exportFile(kind){const m=$('#expmsg'),box=$('#expbox');const data=kind==='csv'?toCSV():JSON.stringify(dedupe(ROWS).map(({c,...x})=>x),null,2);
@@ -683,11 +665,11 @@ async function caps(){const C=window.claude;
   viaWeb=!online&&/^https:\/\/\S+$/.test(String(CONFIG.endpoint||''));
   if(online){try{const s=await DB.doc('responses/'+UID).get();if(s.exists){const d=s.data();prevAt=typeof d.submittedAt==='string'?d.submittedAt:null}}catch(e){}}
   capsPending=false;
-  if(isAdmin){const n=$('#adminNote');const ph=Object.values(CONFIG).filter(v=>String(v).startsWith('[')).length;n.innerHTML=`You can edit this page, so you also see the <a href="#results">replies</a>. A reply you send from here is stored as a test.${ph?` Before the link goes out, ${ph} details marked in yellow still need filling in.`:''}`;n.hidden=false;if(DB)subscribe()}
-  route();if(S.step===7)renderSend()}
+  if(isAdmin){const n=$('#adminNote');const ph=['email','deadline'].filter(k=>!CONFIG[k]||String(CONFIG[k]).startsWith('[')).length;n.innerHTML=`You can edit this page, so you also see the <a href="#results">replies</a>. A reply you send from here is stored as a test.${ph?` Before the link goes out, ${ph} details marked in yellow still need filling in.`:''}`;n.hidden=false;if(DB)subscribe()}
+  route();if(S.step===LAST)renderSend()}
 
 /* ---------- Start ---------- */
-function start(data){S=valid(data)?data:(load()||fresh());S.times=S.times||{};S.rev=S.rev||{C:0,D:0};t0=Date.now();renderAll();route();caps()}
+function start(data){S=valid(data)?data:(load()||fresh());S.times=S.times||{};S.rev=S.rev||{C:0,D:0};if(S.step>LAST)S.step=LAST;t0=Date.now();renderAll();route();caps()}
 const H=window.claude&&window.claude.hot;
 try{H&&H.snapshot&&H.snapshot(()=>S)}catch(e){}
 if(H&&typeof H.ready==='function')H.ready(start);else start(H&&H.data||{});
