@@ -611,8 +611,18 @@ function renderDetail(){const el=$('#detail');const x=ROWS.find(r=>r.id===selId)
   const c=x.c;const comp=[c.W?`<dt>Criteria weights</dt><dd>${CRIT.map((k,i)=>k[0]+' '+pct(c.W[i])).join(' · ')} (CR ${c.crC.toFixed(2)})</dd>`:'',c.G?`<dt>Fuel priorities</dt><dd>${FUEL.map((f,i)=>f[1]+' '+pct(c.G[i])).join(' · ')}</dd>`:'',c.commit!=null?`<dt>Commit now</dt><dd>${pct(c.commit)}</dd>`:'',`<dt>Part B order shown</dt><dd>${esc((x.bOrder||[]).map(i=>'B'+i).join(', '))}</dd>`,`<dt>Minutes</dt><dd>${esc(mins(x))}</dd>`,`<dt>Review prompts</dt><dd>Part C ${x.rev.C} · Part D ${x.rev.D}</dd>`].join('');
   el.innerHTML=`<div class="detail"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><h3>Reply ${esc(refOf(x.rid||x.id))}</h3><button type="button" class="lnk" data-view="">Close</button></div><dl>${comp}</dl>${['A','B','C','D','E'].map(p=>{const s=sec(p);return s?`<h3 style="font-size:18px">Part ${p}</h3><dl>${s}</dl>`:''}).join('')}</div>`}
 function cell(v){if(v===null||v===undefined)return '';if(typeof v==='number')return String(v);let s=String(v);if(/^[=+\-@\t\r]/.test(s)&&!/^-?\d+(\.\d+)?$/.test(s))s="'"+s;return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+/* Export columns built for analysis: numeric answers stay numeric, 'don't know' and 'not assessed' get their own 0/1 columns,
+   multi-choice questions get one 0/1 column per option, ordinal questions get a numeric code (low to high). */
+const ORD={A2:{upper:1,high:2},A5:{lt1k:1,'1k':2,'5k':3,'20k':4},A9:{notpl:1,planned:2,constr:3,oper:4}};
+function itemCols(){const out=[];ITEMS.forEach(([k])=>{
+  if(/^B[1-7]$/.test(k)){out.push([k,x=>typeof x.a[k]==='number'?x.a[k]:'']);out.push([k+'_dk',x=>x.a[k]==='dk'?1:typeof x.a[k]==='number'?0:'']);return}
+  if(/^A8_/.test(k)){out.push([k,x=>typeof x.a[k]==='number'?x.a[k]:'']);out.push([k+'_na',x=>x.a[k]==='na'?1:typeof x.a[k]==='number'?0:'']);return}
+  out.push([k,x=>fmt(k,x.a[k])]);
+  if(k==='A6'||k==='A7')OPT[k].forEach(([c])=>out.push([k+'_'+c,x=>Array.isArray(x.a[k])?(x.a[k].includes(c)?1:0):'']));
+  if(ORD[k])out.push([k+'_code',x=>ORD[k][x.a[k]]??'']);
+});return out}
 const COLS=[['reference',x=>refOf(x.rid||x.id)],['doc_id',x=>x.id],['source',x=>x.source],['test',x=>x.test?1:0],['started',x=>x.startedAt||''],['submitted',x=>x.submittedAt||''],['imported',x=>x.importedAt||''],['minutes',mins],['answered_pct',done],
-  ...ITEMS.map(([k])=>[k,x=>fmt(k,x.a[k])]),['B_order_shown',x=>(x.bOrder||[]).map(i=>'B'+i).join(' ')],['review_prompts_C',x=>x.rev.C],['review_prompts_D',x=>x.rev.D],
+  ...itemCols(),['B_order_shown',x=>(x.bOrder||[]).map(i=>'B'+i).join(' ')],['review_prompts_C',x=>x.rev.C],['review_prompts_D',x=>x.rev.D],
   ...CRIT.map((c,i)=>['w_'+c[0],x=>num(x.c.W?.[i])]),['CR_C',x=>num(x.c.crC)],
   ...CRIT.flatMap((c,ci)=>FUEL.map((f,fi)=>['L_'+c[0]+'_'+f[0],x=>num(x.c.L[ci]?.[fi])])),...CRIT.map((c,ci)=>['CR_D_'+c[0],x=>num(x.c.crD[ci])]),
   ...FUEL.map((f,i)=>['G_'+f[0],x=>num(x.c.G?.[i])]),['top_fuel_computed',x=>x.c.top?x.c.top.map(i=>FUEL[i][1]).join(' = '):''],
