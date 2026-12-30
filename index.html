@@ -112,8 +112,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <h1>Port Fuel Infrastructure Choice</h1>
   <p class="subt">Validating Decision Pillars</p>
   <p class="tagl">Addressing the foundations of port investment in alternative marine fuels</p>
-  <div class="disc" role="note"><p><b>Disclaimer.</b> Your answers are coded and protected. Each reply is identified only by a random reference code, is sent over an encrypted connection and is kept in a data file that only the research team can open. Answers are used for this research only and are reported only in aggregate.</p></div>
-  <p class="lead">The questionnaire below addresses decision-making in ports in view of the emerging new fuels in shipping and is the basis for research to be published as a journal article soon by authors mainly affiliated to the University of the Aegean and the University of Thessaly. It should take less than 10 minutes to complete but will provide valuable information to researchers.</p>
+  <div class="disc" role="note"><p><b>Disclaimer.</b> Your answers are coded and protected. Each reply is identified only by a random reference code, is sent over an encrypted connection and is kept in a data file that only the research team can open. The research team does not collect names, e-mail addresses, IP addresses or the time of day you reply. Answers are used for this research only and are reported only in aggregate.</p></div>
+  <p class="lead">The questionnaire below addresses decision-making in ports in view of the emerging new fuels in shipping and is the basis for research to be published as a journal article soon by authors mainly affiliated to the University of the Aegean and the University of Thessaly. It should take about 10–15 minutes to complete but will provide valuable information to researchers.</p>
   <p>Criteria for such decisions have various relationships among them, including conflicting ones. The questionnaire investigates the conflicting pairs: choices where preparing to supply one fuel competes with preparing to supply another.</p>
   <p>Please do not include data that identify the responder in any way apart from the level of authority within the port’s organization. We thank you greatly for your cooperation and, in due time, the link to our publication will be added on the same page for your information.</p>
   <p class="skip"><b>At your discretion, any question can remain unanswered.</b> If you consider a question sensitive, simply leave it blank: this does not stop you from continuing or from sending the rest of your answers.</p>
@@ -126,6 +126,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   .plan small{display:block;color:var(--mute);font-size:14px}
   .facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:16px 0}
   .facts dt{font-weight:600}.facts dd{margin:0}
+  .facts .frow{display:contents}.facts .frow[hidden]{display:none}
   .consent{margin:22px 0 8px;padding:16px 18px;border:1px solid var(--deep);border-radius:12px}
   .consent .opt{margin-top:8px}
   .consent legend{float:left;width:100%;font:600 21px/1.2 Newsreader,Georgia,serif;margin-bottom:4px}.consent legend+*{clear:both}
@@ -138,10 +139,18 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <li><b class="L">D</b><span>LNG, methanol and ammonia compared<small>15 comparisons</small></span></li>
     <li><b class="L">E</b><span>Commit now or wait<small>5 comparisons</small></span></li>
   </ol>
-  <div class="box">
-    <p><b>How your answers are kept.</b> Your answers are saved in this browser as you go, so you can close the page and come back later on the same device. Nothing reaches the researchers until you send it on the last page.</p>
-    <p>The research team can see when a reply arrives. With few participants, that time could hint at who sent it, which is one more reason answers are only reported in aggregate.</p>
-  </div>
+  <h2 style="margin-top:30px">Information for participants</h2>
+  <dl class="facts">
+    <dt>Who is invited</dt><dd>Executives of port authorities, at high level or above middle level, who take part in planning, infrastructure or energy-transition decisions.</dd>
+    <dt>What you will do</dt><dd>Answer the five short parts listed above online: a profile of your port, how relevant seven fuel choices are, and pairwise comparisons of decision criteria, of fuels, and of committing now against waiting. It takes about 10–15 minutes.</dd>
+    <dt>Benefits and risks</dt><dd>There is no direct benefit to you; your answers help ports and policymakers plan the supply of new marine fuels. There are no known risks beyond the time it takes. In theory a port could be recognised from a combination of its characteristics, which is why results are published only in aggregate and never for groups of fewer than three replies.</dd>
+    <dt>Voluntary</dt><dd>You may skip any question and stop at any time. Nothing is sent until you press Send on the last page. After sending, you can ask for your reply to be deleted until data collection ends, by e-mailing its reference number to the contact address above; that e-mail is used only to make the deletion and is not kept.</dd>
+    <dt>What is recorded</dt><dd>Only your answers, a random reference code, the dates you start and send them, the time spent on each part, the order in which Part B was shown and how often the page asked you to look again at a comparison. If identifying details are typed by mistake in a comment box, they are deleted before analysis. The hosting services (GitHub Pages and Google) may keep standard technical logs, such as IP addresses, for security; the research team has no access to them and they are not linked to replies. Until you send them, your answers are kept only in this browser, on your own device; the button at the bottom of this page clears them.</dd>
+    <dt>Storage</dt><dd>Replies are kept in a private, access-restricted spreadsheet that only the research team can open, for five years after publication, so that the results can be checked, and are then deleted. They are not passed to anyone else or used for other research.</dd>
+    <dt>Payment and funding</dt><dd>There is no payment or other incentive. The study receives no funding.</dd>
+    <div id="apprRow" class="frow" hidden><dt>Ethics approval</dt><dd>Research Ethics and Deontology Committee of the University of the Aegean, <span data-c="approval"></span></dd></div>
+    <dt>Complaints</dt><dd>About how the study is conducted: the Research Ethics and Deontology Committee of the University of the Aegean, ethics@aegean.gr. About data protection: the University’s Data Protection Officer, dpo@aegean.gr, or the Hellenic Data Protection Authority, complaints@dpa.gr.</dd>
+  </dl>
   <fieldset class="consent" id="q-consent">
     <legend>Consent</legend>
     <label class="opt"><input type="checkbox" name="consent_take" id="c1"><span>I have read the information above and agree to take part.</span></label>
@@ -320,8 +329,12 @@ const CONFIG=Object.assign({
   email:'',            /* address that receives emailed replies */
   deadline:'[date]',
   endpoint:'',         /* website version: Google Apps Script web-app URL that receives replies */
-  publication:''       /* link to the published article, once available */
+  publication:'',      /* link to the published article, once available */
+  approval:'',         /* ethics approval, e.g. 'decision no. 12/2027'; shown on the start page once set */
+  emailFallback:true,  /* offer the e-mail route when the page cannot send; the public website sets this to false */
+  requireApproval:false /* when true, the page accepts no replies and shows no deadline until approval is filled in */
 },window.SURVEY_CONFIG||{});
+const LOCKED=!!CONFIG.requireApproval&&!CONFIG.approval;
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -386,7 +399,7 @@ const KEY='portfuel-survey-v1';
 let S=null,t0=Date.now(),storeOK=true,e0sig='',gateFor=null;
 function rid(){const al='abcdefghjkmnpqrstuvwxyz23456789';let s='';try{crypto.getRandomValues(new Uint8Array(12)).forEach(b=>s+=al[b%al.length])}catch(e){for(let i=0;i<12;i++)s+=al[Math.floor(Math.random()*al.length)]}return s}
 function shuffle(x){for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
-function fresh(){return{v:1,rid:rid(),step:0,a:{},consent:{take:false,list:false},bOrder:shuffle([1,2,3,4,5,6,7]),startedAt:new Date().toISOString(),times:{},rev:{C:0,D:0},submitted:null}}
+function fresh(){return{v:1,rid:rid(),step:0,a:{},consent:{take:false,list:false},bOrder:shuffle([1,2,3,4,5,6,7]),startedAt:today(),times:{},rev:{C:0,D:0},submitted:null}}
 function valid(x){return x&&typeof x==='object'&&typeof x.rid==='string'&&x.a&&typeof x.a==='object'&&Array.isArray(x.bOrder)&&x.bOrder.length===7&&x.consent}
 function load(){try{const x=JSON.parse(localStorage.getItem(KEY));return valid(x)?x:null}catch(e){return null}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));storeOK=true}catch(e){storeOK=false}const el=$('#saved');if(el)el.textContent=storeOK?'Saved on this device':'Not saved: keep this tab open'}
@@ -394,7 +407,7 @@ function leave(){const d=Math.min(3600,Math.round((Date.now()-t0)/1000));S.times
 function has(k,a=S.a){if(k==='A8')return PRLF.every(([f])=>a['A8_'+f]!==undefined);if(k==='A6')return Array.isArray(a.A6)&&a.A6.length>0&&!!a.A6L;const v=a[k];return Array.isArray(v)?v.length>0:typeof v==='string'?v.trim()!=='':v!==undefined&&v!==null}
 const fname=c=>(FUEL.find(f=>f[0]===c)||[,''])[1];
 const refOf=r=>String(r).toUpperCase().replace(/(.{4})(?=.)/g,'$1-');
-const fmtDate=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})};
+const fmtDate=iso=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso||''));if(m)return new Date(+m[1],+m[2]-1,+m[3]).toLocaleDateString(undefined,{dateStyle:'medium'});const d=new Date(iso);return isNaN(d)?'':d.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})};
 
 /* ---------- Renderers ---------- */
 const opt=(t,k,v,l)=>{const on=t==='radio'?S.a[k]===v:(S.a[k]||[]).includes(v);return `<label class="opt"><input type="${t}" name="${k}" value="${v}"${on?' checked':''}><span>${l}</span></label>`};
@@ -454,7 +467,8 @@ function renderAll(){
   $('#s1').innerHTML=renderA();$('#s2').innerHTML=renderB();$('#s3').innerHTML=renderC();$('#s4').innerHTML=renderD();$('#s5').innerHTML=renderE();
   $('#c1').checked=!!S.consent.take;
   $$('[data-c]').forEach(el=>{const k=el.dataset.c;const v=CONFIG[k]||(k==='email'?'[contact email]':'');el.textContent=v;el.classList.toggle('ph',v.startsWith('['))});
-  $('#dlLine').hidden=!CONFIG.deadline;
+  $('#dlLine').hidden=!CONFIG.deadline||LOCKED;
+  $('#apprRow').hidden=!CONFIG.approval;
   const pub=String(CONFIG.publication||'');if(/^https:\/\/\S+$/.test(pub)){$('#pubLink').href=pub;$('#pubLink').textContent=pub;$('#pubLine').hidden=false}
   e0sig='';[...CK,...DK.flat(),...EK].forEach(reading);refresh();
 }
@@ -539,7 +553,7 @@ function normDoc(d,id){d=d&&typeof d==='object'?d:{};const iso=v=>typeof v==='st
   const tm={};if(d.times&&typeof d.times==='object')Object.keys(d.times).forEach(k=>{const v=d.times[k];if(/^[0-9]$/.test(k)&&Number.isFinite(v)&&v>=0)tm[k]=Math.round(v)});
   return{id,v:1,rid:String(d.rid||'').replace(/[^A-Za-z0-9-]/g,'').slice(0,40),source:['email','web'].includes(d.source)?d.source:'online',test:d.test===true,startedAt:iso(d.startedAt),submittedAt:iso(d.submittedAt),importedAt:iso(d.importedAt),consent:{take:d.consent?.take===true,list:d.consent?.list===true},a:normA(d.a),bOrder:bo,times:tm,rev:{C:int(d.rev?.C),D:int(d.rev?.D)}}}
 function payload(src){leave();const r=calc(S.a);
-  return{v:1,rid:S.rid,source:src,test:false,lang:'en',startedAt:S.startedAt,submittedAt:new Date().toISOString(),consent:{take:!!S.consent.take,list:false},a:normA(S.a),bOrder:S.bOrder,times:S.times,rev:S.rev,
+  return{v:1,rid:S.rid,source:src,test:false,lang:'en',startedAt:String(S.startedAt||'').slice(0,10),submittedAt:today(),consent:{take:!!S.consent.take,list:false},a:normA(S.a),bOrder:S.bOrder,times:S.times,rev:S.rev,
     calc:{W:r.W||null,crC:r.crC??null,crD:CRIT.map((_,i)=>r.crD[i]??null),G:r.G||null,commit:r.commit??null}}}
 function encode(obj){const b=new TextEncoder().encode(JSON.stringify(obj));let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return 'PORTFUEL-1:'+btoa(s).replace(/(.{76})/g,'$1\n')+':END'}
 function decodeAll(text){const out=[];const re=/PORTFUEL-1:([A-Za-z0-9+\/=\s>]+?):END/g;let m;while((m=re.exec(text))){try{const bin=atob(m[1].replace(/[\s>]/g,''));out.push(JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))))}catch(e){out.push(null)}}return out}
@@ -551,21 +565,23 @@ function renderReview(){const r=calc(S.a);
   renderSend()}
 function renderSend(){const el=$('#sendbox');if(!el)return;const ref=refOf(S.rid);
   if(!S.consent.take){el.innerHTML=`<div class="sendcard"><p>Please tick the consent box on the <button type="button" class="lnk" data-step="0">first page</button> before sending.</p></div>`;return}
-  if(S.submitted&&S.submitted.how==='online'){el.innerHTML=`<div class="sendcard"><h3>Thank you</h3><p>Your answers were received on ${esc(fmtDate(S.submitted.at))}. Reference <b>${ref}</b>.</p><p>Your answers will help ports and policymakers plan the supply of new marine fuels. You can close this page. If you change an answer, send again and the new version replaces the earlier one.</p><button type="button" class="btn" data-act="send">Send again with my changes</button><p id="sendmsg" class="hint" aria-live="polite"></p></div>`;return}
+  if(S.submitted&&S.submitted.how==='online'){el.innerHTML=`<div class="sendcard"><h3>Thank you</h3><p>Your answers were received on ${esc(fmtDate(S.submitted.at))}. Reference <b>${ref}</b>. Keep it if you may later want your reply deleted.</p><p>Your answers will help ports and policymakers plan the supply of new marine fuels. You can close this page. If you change an answer, send again and the new version replaces the earlier one.</p><button type="button" class="btn" data-act="send">Send again with my changes</button><p id="sendmsg" class="hint" aria-live="polite"></p></div>`;return}
   if(capsPending){el.innerHTML=`<div class="sendcard"><p class="hint">Checking how this page can send your answers…</p></div>`;return}
+  if(LOCKED&&!isAdmin){el.innerHTML=`<div class="sendcard"><h3>The questionnaire is not open yet</h3><p>It will accept replies once ethics approval has been granted. Your answers are saved in this browser, so you can send them then.</p></div>`;return}
   if((online||viaWeb)&&!onlineFailed){el.innerHTML=`<div class="sendcard"><h3>Send your answers</h3><p>Your reply goes straight to the research team${isAdmin?', marked as a test':''}.${prevAt?` You sent answers on ${esc(fmtDate(prevAt))}; sending again replaces them.`:''}</p><button type="button" class="btn pri big" data-act="send">Send my answers</button><p id="sendmsg" class="hint" aria-live="polite"></p><p class="hint">Thank you for your time. Your answers will help ports and policymakers plan the supply of new marine fuels.</p></div>`;return}
+  if(CONFIG.emailFallback===false){el.innerHTML=viaWeb?`<div class="sendcard"><h3>Your answers could not be sent just now</h3><p>They are saved in this browser, so nothing is lost. Please try again in a few minutes.</p><button type="button" class="btn pri big" data-act="retry">Try again</button><p id="sendmsg" class="hint" aria-live="polite"></p></div>`:`<div class="sendcard"><h3>Sending is not open yet</h3><p>The questionnaire is not yet accepting replies. Your answers are saved in this browser.</p></div>`;return}
   const to=CONFIG.email?`<b>${esc(CONFIG.email)}</b>`:`<span class="ph">[contact email]</span>`;
   const mail=/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(CONFIG.email)?`<a class="btn" href="mailto:${CONFIG.email}?subject=${encodeURIComponent('Port fuel survey reply '+ref)}">Open an email</a>`:'';
   el.innerHTML=`<div class="sendcard"><h3>Send your answers by email</h3><p>From here the page cannot deliver your reply by itself, so please email it to the research team: ${to}. Attach the file, or paste the code below into the message, with the subject “Port fuel survey reply ${ref}”.</p>
   <div class="btns">${DL?'<button type="button" class="btn pri" data-act="dl">Download my answers</button>':''}<button type="button" class="btn${DL?'':' pri'}" data-act="copy">Copy the code</button>${mail}</div><p id="sendmsg" class="hint" aria-live="polite"></p>
   <label class="ql" for="code">Your answers as a code</label><textarea id="code" readonly rows="6">${encode(payload('email'))}</textarea>
   <p class="hint" style="margin-top:8px">Reference <b>${ref}</b>. Your answers stay saved in this browser, so nothing is lost if the email has to wait. Thank you for your time.</p></div>`}
-async function submitOnline(){const msg=$('#sendmsg');const btn=$('[data-act=send]');if(btn)btn.disabled=true;if(msg)msg.textContent='Sending…';
+async function submitOnline(){if(LOCKED&&!isAdmin)return;const msg=$('#sendmsg');const btn=$('[data-act=send]');if(btn)btn.disabled=true;if(msg)msg.textContent='Sending…';
   const doc=payload(online?'online':'web');doc.test=isAdmin;
   const put=online?()=>DB.doc('responses/'+UID).set(doc):()=>postWeb(doc);
   try{try{await put()}catch(e){if(e&&(e.code==='unavailable'||e.code==='network')){await new Promise(res=>setTimeout(res,700+Math.random()*600));await put()}else throw e}
     S.submitted={at:doc.submittedAt,how:'online'};prevAt=doc.submittedAt;save();renderSend();track()}
-  catch(e){onlineFailed=true;renderSend();const m=$('#sendmsg');if(m)m.textContent='Your answers could not be saved online here'+(e&&e.code?` (${e.code})`:'')+'. Please send them by email instead.'}}
+  catch(e){onlineFailed=true;renderSend();const m=$('#sendmsg');if(m)m.textContent=CONFIG.emailFallback===false?(e&&e.code?`Error code: ${e.code}.`:''):'Your answers could not be saved online here'+(e&&e.code?` (${e.code})`:'')+'. Please send them by email instead.'}}
 async function postWeb(doc){const x=normDoc(doc,'');x.c=calc(x.a);const flat={};COLS.forEach(([h,f])=>{if(h!=='doc_id'&&h!=='imported')flat[h]=f(x)});
   const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),25000);
   try{const res=await fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...doc,flat}),signal:ctl.signal});let j=null;try{j=await res.json()}catch(e){}if(!j||!j.ok)throw{code:(j&&j.error)||('http_'+res.status)}}
@@ -643,7 +659,7 @@ async function doImport(){const m=$('#impmsg');const texts=[$('#imptxt').value];
   for(const o of found){if(!o||typeof o!=='object'||!o.a){bad++;continue}const d=normDoc(o,'');if(!d.rid){bad++;continue}if(!d.consent.take){nc++;continue}
     if(ROWS.some(x=>x.rid===d.rid&&x.id!=='r-'+d.rid)){dup++;continue}
     const again=ROWS.some(x=>x.id==='r-'+d.rid);
-    const body={...d,source:d.source==='web'?'web':'email',test:false,importedAt:new Date().toISOString()};delete body.id;
+    const body={...d,source:d.source==='web'?'web':'email',test:false,importedAt:today()};delete body.id;['startedAt','submittedAt'].forEach(k=>{if(typeof body[k]==='string')body[k]=body[k].slice(0,10)});
     try{await DB.doc('responses/r-'+d.rid).set(body);if(again)upd++;else ok++}catch(e){bad++}}
   m.textContent=[ok&&`${ok} added`,upd&&`${upd} added before, updated`,dup&&`${dup} already received online`,nc&&`${nc} without consent, not added`,bad&&`${bad} not readable`].filter(Boolean).join(' · ')||'Nothing added.';
   if(ok||upd){$('#imptxt').value='';$('#impfile').value=''}}
@@ -666,7 +682,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-jump],[dat
   if(b.dataset.del!==undefined){const id=b.dataset.del;if(delArm!==id){delArm=id;renderResults();setTimeout(()=>{if(delArm===id){delArm=null;renderResults()}},5000);return}
     delArm=null;if(selId===id)selId=null;DB.doc('responses/'+id).delete().catch(err=>{$('#rnote').textContent='Could not delete'+(err&&err.code?` (${err.code})`:'')+'.'});return}
   const a=b.dataset.act;
-  if(a==='send')submitOnline();else if(a==='copy')copyCode();else if(a==='dl')dlAnswers();
+  if(a==='retry'){onlineFailed=false;submitOnline()}
+  else if(a==='send')submitOnline();else if(a==='copy')copyCode();else if(a==='dl')dlAnswers();
   else if(a==='import')doImport();else if(a==='csv'||a==='json')exportFile(a);
   else if(a==='reset'){if(Date.now()-resetArm>5000){resetArm=Date.now();b.textContent='Click again to clear all answers on this device';setTimeout(()=>{b.textContent='Clear my answers on this device'},5000);return}
     resetArm=0;try{localStorage.removeItem(KEY)}catch(err){}S=fresh();t0=Date.now();renderAll();show();b.textContent='Answers cleared';}
