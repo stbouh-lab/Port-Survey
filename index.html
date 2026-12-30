@@ -118,7 +118,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <p>Please do not include data that identify the responder in any way apart from the level of authority within the port’s organization. We thank you greatly for your cooperation and, in due time, the link to our publication will be added on the same page for your information.</p>
   <p class="skip"><b>At your discretion, any question can remain unanswered.</b> If you consider a question sensitive, simply leave it blank: this does not stop you from continuing or from sending the rest of your answers.</p>
   <p id="pubLine" hidden><b>Publication:</b> <a id="pubLink" href="#"></a></p>
-  <p>Contact: <b data-c="email"></b><span id="dlLine"> · Please reply by <span data-c="deadline"></span></span></p>
+  <p>Contact: <b data-c="email"></b><span id="em2Line"> or <b data-c="email2"></b></span></p>
+  <p id="dlLine"><b id="dlText">Please reply by</b> <b data-c="deadline"></b>.</p>
   <style>
   .plan{list-style:none;padding:0;margin:22px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
   .plan li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
@@ -144,7 +145,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <dt>Who is invited</dt><dd>Executives of port authorities, at high level or above middle level, who take part in planning, infrastructure or energy-transition decisions.</dd>
     <dt>What you will do</dt><dd>Answer the five short parts listed above online: a profile of your port, how relevant seven fuel choices are, and pairwise comparisons of decision criteria, of fuels, and of committing now against waiting. It takes about 10–15 minutes.</dd>
     <dt>Benefits and risks</dt><dd>There is no direct benefit to you; your answers help ports and policymakers plan the supply of new marine fuels. There are no known risks beyond the time it takes. In theory a port could be recognised from a combination of its characteristics, which is why results are published only in aggregate and never for groups of fewer than three replies.</dd>
-    <dt>Voluntary</dt><dd>You may skip any question and stop at any time. Nothing is sent until you press Send on the last page. After sending, you can ask for your reply to be deleted until data collection ends, by e-mailing its reference number to the contact address above; that e-mail is used only to make the deletion and is not kept.</dd>
+    <dt>Voluntary</dt><dd>You may skip any question and stop at any time. Nothing is sent until you press Send on the last page. After sending, you can ask for your reply to be deleted until data collection ends, by e-mailing its reference number to one of the contact addresses above; that e-mail is used only to make the deletion and is not kept.</dd>
     <dt>What is recorded</dt><dd>Only your answers, a random reference code, the dates you start and send them, the time spent on each part, the order in which Part B was shown and how often the page asked you to look again at a comparison. If identifying details are typed by mistake in a comment box, they are deleted before analysis. The hosting services (GitHub Pages and Google) may keep standard technical logs, such as IP addresses, for security; the research team has no access to them and they are not linked to replies. Until you send them, your answers are kept only in this browser, on your own device; the button at the bottom of this page clears them.</dd>
     <dt>Storage</dt><dd>Replies are kept in a private, access-restricted spreadsheet that only the research team can open, for five years after publication, so that the results can be checked, and are then deleted. They are not passed to anyone else or used for other research.</dd>
     <dt>Payment and funding</dt><dd>There is no payment or other incentive. The study receives no funding.</dd>
@@ -326,8 +327,9 @@ const CONFIG=Object.assign({
   retention:'[period]',
   ethics:'[Committee name, reference number, date]',
   contact:'[name, email, telephone]',
-  email:'',            /* address that receives emailed replies */
-  deadline:'[date]',
+  email:'hethan@aegean.gr',     /* contact address (also receives emailed replies where that route is offered) */
+  email2:'stbouch@hotmail.com', /* second contact address */
+  deadline:'15 February 2027',
   endpoint:'',         /* website version: Google Apps Script web-app URL that receives replies */
   publication:'',      /* link to the published article, once available */
   approval:'',         /* ethics approval, e.g. 'decision no. 12/2027'; shown on the start page once set */
@@ -467,7 +469,9 @@ function renderAll(){
   $('#s1').innerHTML=renderA();$('#s2').innerHTML=renderB();$('#s3').innerHTML=renderC();$('#s4').innerHTML=renderD();$('#s5').innerHTML=renderE();
   $('#c1').checked=!!S.consent.take;
   $$('[data-c]').forEach(el=>{const k=el.dataset.c;const v=CONFIG[k]||(k==='email'?'[contact email]':'');el.textContent=v;el.classList.toggle('ph',v.startsWith('['))});
-  $('#dlLine').hidden=!CONFIG.deadline||LOCKED;
+  $('#dlLine').hidden=!CONFIG.deadline;
+  $('#dlText').textContent=LOCKED?'Replies are accepted only after ethics approval has been granted, until':'Please reply by';
+  $('#em2Line').hidden=!CONFIG.email2;
   $('#apprRow').hidden=!CONFIG.approval;
   const pub=String(CONFIG.publication||'');if(/^https:\/\/\S+$/.test(pub)){$('#pubLink').href=pub;$('#pubLink').textContent=pub;$('#pubLine').hidden=false}
   e0sig='';[...CK,...DK.flat(),...EK].forEach(reading);refresh();

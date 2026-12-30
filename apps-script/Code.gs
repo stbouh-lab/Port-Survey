@@ -11,6 +11,8 @@
  *
  * A respondent who sends again (after changing answers) replaces their own
  * row: rows are matched on the reply's "rid".
+ *
+ * Privacy: only the date of a reply is stored, never the time of day.
  */
 
 var SHEET_NAME = 'Replies';
@@ -33,7 +35,11 @@ function doPost(e) {
 
     var flat = d.flat;
     delete d.flat;
-    var row = { received: new Date(), rid: d.rid };
+    // keep dates only: drop any time of day the page may have sent
+    ['started', 'submitted', 'imported'].forEach(function (k) { if (typeof flat[k] === 'string') flat[k] = flat[k].slice(0, 10); });
+    ['startedAt', 'submittedAt', 'importedAt'].forEach(function (k) { if (typeof d[k] === 'string') d[k] = d[k].slice(0, 10); });
+    var today = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
+    var row = { received: today, rid: d.rid };
     Object.keys(flat).forEach(function (k) {
       if (/^[A-Za-z0-9_]{1,60}$/.test(k) && k !== 'received' && k !== 'rid' && k !== 'raw_json') row[k] = flat[k];
     });
